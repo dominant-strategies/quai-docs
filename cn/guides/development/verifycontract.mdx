@@ -18,7 +18,7 @@ description: 在 Quai Explorer（explorer.qu.ai）与 Orchard 测试网上验证
 
 [Quai Explorer](https://explorer.qu.ai/) 支持三种合约验证工作流：
 
-- **Solidity（Standard JSON Input）** *（推荐）* — 上传编译器的 Standard JSON 输入文件（或由 `@quai/hardhat-deploy-metadata` 生成的 IPFS 元数据文件）。
+- **Solidity（Standard JSON Input）** *（推荐）* — 上传编译器的 Standard JSON 输入文件（或由 `hardhat-example` 保存的文件）。
 - **Solidity（Flattened Source Code）** — 粘贴扁平化的单文件 Solidity 源代码，并指定编译器版本与优化标志。
 - **Sourcify 导入** — 自动从 Sourcify 导入已验证的合约元数据与源文件。
 
@@ -30,7 +30,6 @@ description: 在 Quai Explorer（explorer.qu.ai）与 Orchard 测试网上验证
 | :--- | :--- |
 | [**Node.js**](https://nodejs.org/en/download/) | JavaScript 运行时环境（请使用 LTS 版本）。 |
 | [**hardhat-example**](https://github.com/dominant-strategies/hardhat-example) | 包含示例合约与 Quai 网络部署脚本的 Hardhat 示例项目。 |
-| [**hardhat-deploy-metadata**](https://github.com/dominant-strategies/hardhat-deploy-metadata) | 在部署期间将合约元数据推送至 IPFS 的 Hardhat 插件。 |
 | [**Quais SDK**](https://www.npmjs.com/package/quais) | 用于与 Quai 网络交互的 JavaScript/TypeScript 库。 |
 
 ## 操作步骤
@@ -42,27 +41,26 @@ description: 在 Quai Explorer（explorer.qu.ai）与 Orchard 测试网上验证
 按照[使用 Solidity 部署](/cn/guides/development/solidity)指南，启用 IPFS 元数据并部署智能合约：
 
 ```bash
-npx hardhat run scripts/deployERC20.js
+npm run deploy:erc20
 ```
 
 示例输出：
 
 ```text
-File added with CID: QmPCoBa1bCFmRoTD7GuexJqBAy7pqg8J4b8B48q5DgxUEV
-Original IPFS hash found in bytecode: QmPCoBa1bCFmRoTD7GuexJqBAy7pqg8J4b8B48q5DgxUEV
-Metadata JSON for ERC20 saved to /../hardhat-example/Solidity/metadata/ERC20_metadata.json
-Transaction broadcasted:  0x0032004cc6a910b8733ad9502caa315beb74f3409bee2b481116bddfb9c8880d
-Contract deployed to:  0x0015dFe3280783CD9b126D8E0ccc728B6490b2b2
+Verification file: metadata/TestERC20.input.json
+Metadata uploaded: Qm...
+TestERC20 transaction: 0x...
+TestERC20 address: 0x00...
 ```
 
-请记录已部署的**合约地址**以及上传至 `ipfs.qu.ai` 的 **IPFS CID**。
+请记录已部署的**合约地址**。脚本还会保存验证所需的文件。
 
-### 2. 下载格式化后的 IPFS 元数据
+### 2. 找到验证文件
 
-使用 `@quai/hardhat-deploy-metadata` 时，请使用您部署得到的 CID 从 `ipfs.qu.ai` 下载格式化后的元数据 JSON：
+部署脚本会将 Standard JSON 输入文件保存到您的计算机：
 
-```bash
-curl https://ipfs.qu.ai/ipfs/[YOUR_IPFS_METADATA_HASH] > ipfsMeta.json
+```text
+hardhat-example/Solidity/metadata/TestERC20.input.json
 ```
 
 ### 3. 在 Quai Explorer 上验证并发布
@@ -70,7 +68,7 @@ curl https://ipfs.qu.ai/ipfs/[YOUR_IPFS_METADATA_HASH] > ipfsMeta.json
 1. 打开 **[Quai Explorer（`explorer.qu.ai`）](https://explorer.qu.ai/)** 并导航至 **Contract Verification** 页面（或搜索您已部署的合约地址，并打开其 **Contract → Verify & Publish** 选项卡）。
 2. 输入已部署的**合约地址（Contract Address）**，并选择与源文件中 `SPDX-License-Identifier` 一致的**许可证（License）**。
 3. 选择 **Solidity (Standard JSON Input)** 作为验证方式，并选择编译该合约时使用的确切 **Solidity Compiler** 版本（如有需要，也可选择 **Flattened Source** 或 **Sourcify**）。
-4. 上传 `ipfsMeta.json`（或您的 Standard JSON 输入文件），然后点击 **Verify & Publish**。
+4. 上传 `metadata/TestERC20.input.json`（或您的 Standard JSON 输入文件），然后点击 **Verify & Publish**。
 
 验证成功后，您在 [explorer.qu.ai](https://explorer.qu.ai/) 上的合约页面将显示已验证徽章、完整源代码、ABI 以及可交互的 **Read Contract** 和 **Write Contract** 选项卡。
 
