@@ -8,9 +8,12 @@ description: Smart contract development languages supported on Quai Network.
 Quai Network runs a modified Ethereum Virtual Machine environment that provides internal _and_ cross-chain smart contract execution across zone chains in the network. Each chain's EVM is capable of executing smart contracts written in Solidity and other languages that compile to EVM bytecode.
 
 <Warning>
-  The Quai Network EVM supports Solidity versions up to
-  [0.8.19](https://github.com/ethereum/solidity/releases/tag/v0.8.19). Using a
-  newer version of Solidity may result in errors when deploying smart contracts.
+  Quai mainnet and the Orchard testnet run contracts for the `cancun` EVM version, but not the blob opcodes
+  (`BLOBHASH` and `BLOBBASEFEE`). Always set `evmVersion` in your compiler settings, because new compilers use
+  later EVM versions by default.
+
+  A local network rejects `PUSH0`, `MCOPY`, `TLOAD`, and `TSTORE` before block 3,490,000. If you use a local
+  network, set `evmVersion` to `paris`.
 </Warning>
 
 ## Choosing Which Language To Use
@@ -34,7 +37,7 @@ Generic Solidity is **recommended for most use cases and developers new to Quai 
     Familiar configuration, deployment, and testing processes
   </Card>
   <Card title="Compatible Versions" icon="code-branch">
-    Supports any previously existing Solidity compiler version **up to 0.8.19**
+    Works with current Solidity compilers if you set a supported `evmVersion`
   </Card>
   <Card title="External Compatibility" icon="books">
     Compatible with existing contract libraries like
@@ -52,9 +55,8 @@ SolidityX is **recommended for more advanced developers** looking to experiment 
     Enables cross-chain contract deployments and sister contract linking
   </Card>
   <Card title="Advanced Setup" icon="gear-complex-code">
-    Requires the [SolidityX
-    compiler](https://github.com/dominant-strategies/SolidityX/releases/tag/0.8.19-solidityx)
-    and additional configuration (can be more involved to set up)
+    Requires the SolidityX compiler, which
+    [quai-hardhat-plugin](https://www.npmjs.com/package/quai-hardhat-plugin) installs for you
   </Card>
   <Card title="Forward Compatibility" icon="forward">
     Will always be forward compatible with [dynamic scaling

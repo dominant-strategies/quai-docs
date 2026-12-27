@@ -34,6 +34,8 @@ The Quai Mainnet serves as the production environment for Quai Network. This net
 
 <Info>Cyprus-1 is the only active zone in Quai Network as of now.</Info>
 
+<Note>If you use the Quais SDK with `usePathing: true`, use `https://rpc.quai.network` or `https://orchard.rpc.quai.network` without `/cyprus1`. The SDK adds the zone path itself. If the path is already in the URL, requests do not complete.</Note>
+
 | Zone Name | Zone Index | RPC Endpoint (https)             | RPC Endpoint (wss)             | GraphQL Endpoint            |
 | --------- | ---------- | -------------------------------- | ------------------------------ | --------------------------- |
 | cyprus    | [0 0]      | https://rpc.quai.network/cyprus1 | wss://rpc.quai.network/cyprus1 | https://graph.quai.network  |

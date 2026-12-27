@@ -18,7 +18,7 @@ description: Quai Explorer（explorer.qu.ai）および Orchard テストネッ�
 
 [Quai Explorer](https://explorer.qu.ai/) は次の 3 つのコントラクト検証ワークフローに対応しています。
 
-- **Solidity (Standard JSON Input)** *（推奨）* — コンパイラの Standard JSON 入力（または `@quai/hardhat-deploy-metadata` によって生成された IPFS メタデータファイル）をアップロードします。
+- **Solidity (Standard JSON Input)** *（推奨）* — コンパイラの Standard JSON 入力（または `hardhat-example` が保存したファイル）をアップロードします。
 - **Solidity (Flattened Source Code)** — 単一ファイルにフラット化した Solidity ソースコードと、コンパイラバージョンおよび最適化フラグを貼り付けます。
 - **Sourcify Import** — Sourcify から検証済みコントラクトのメタデータとソースファイルを自動的にインポートします。
 
@@ -30,7 +30,6 @@ IPFS メタデータ付きでコントラクトをデプロイし、Quai Explore
 | :--- | :--- |
 | [**Node.js**](https://nodejs.org/en/download/) | JavaScript 実行環境（LTS バージョンを使用してください）。 |
 | [**hardhat-example**](https://github.com/dominant-strategies/hardhat-example) | Quai ネットワーク向けのコントラクトとデプロイスクリプトを含むサンプル Hardhat プロジェクト。 |
-| [**hardhat-deploy-metadata**](https://github.com/dominant-strategies/hardhat-deploy-metadata) | デプロイ時にコントラクトのメタデータを IPFS にアップロードする Hardhat プラグイン。 |
 | [**Quais SDK**](https://www.npmjs.com/package/quais) | Quai ネットワークと連携するための JavaScript / TypeScript ライブラリ。 |
 
 ## ウォークスルー
@@ -42,27 +41,26 @@ IPFS メタデータ付きでコントラクトをデプロイし、Quai Explore
 [Solidity でデプロイ](/jp/guides/development/solidity)ガイドに従い、IPFS メタデータを有効にしてスマートコントラクトをデプロイします。
 
 ```bash
-npx hardhat run scripts/deployERC20.js
+npm run deploy:erc20
 ```
 
 出力例：
 
 ```text
-File added with CID: QmPCoBa1bCFmRoTD7GuexJqBAy7pqg8J4b8B48q5DgxUEV
-Original IPFS hash found in bytecode: QmPCoBa1bCFmRoTD7GuexJqBAy7pqg8J4b8B48q5DgxUEV
-Metadata JSON for ERC20 saved to /../hardhat-example/Solidity/metadata/ERC20_metadata.json
-Transaction broadcasted:  0x0032004cc6a910b8733ad9502caa315beb74f3409bee2b481116bddfb9c8880d
-Contract deployed to:  0x0015dFe3280783CD9b126D8E0ccc728B6490b2b2
+Verification file: metadata/TestERC20.input.json
+Metadata uploaded: Qm...
+TestERC20 transaction: 0x...
+TestERC20 address: 0x00...
 ```
 
-デプロイされた**コントラクトアドレス**と、`ipfs.qu.ai` にアップロードされた **IPFS CID** の両方を控えておきます。
+デプロイされた**コントラクトアドレス**を控えておきます。スクリプトは、検証に必要なファイルも保存します。
 
-### 2. フォーマット済み IPFS メタデータをダウンロードする
+### 2. 検証用ファイルを確認する
 
-`@quai/hardhat-deploy-metadata` を使用している場合、デプロイ時の CID を使って `ipfs.qu.ai` からフォーマット済みのメタデータ JSON をダウンロードします。
+デプロイスクリプトは、Standard JSON 入力ファイルをコンピューターに保存します：
 
-```bash
-curl https://ipfs.qu.ai/ipfs/[YOUR_IPFS_METADATA_HASH] > ipfsMeta.json
+```text
+hardhat-example/Solidity/metadata/TestERC20.input.json
 ```
 
 ### 3. Quai Explorer で検証・公開する
@@ -70,7 +68,7 @@ curl https://ipfs.qu.ai/ipfs/[YOUR_IPFS_METADATA_HASH] > ipfsMeta.json
 1. **[Quai Explorer（`explorer.qu.ai`）](https://explorer.qu.ai/)** を開き、**Contract Verification** ページへ移動します（またはデプロイしたコントラクトアドレスを検索し、**Contract → Verify & Publish** タブを開きます）。
 2. デプロイした **Contract Address** を入力し、ソースファイル内の `SPDX-License-Identifier` に一致する **License** を選択します。
 3. 検証方法として **Solidity (Standard JSON Input)** を選び、コントラクトのコンパイルに使用した正確な **Solidity Compiler** バージョンを選択します（必要に応じて **Flattened Source** または **Sourcify** を選択することも可能です）。
-4. `ipfsMeta.json`（または Standard JSON 入力ファイル）をアップロードし、**Verify & Publish** をクリックします。
+4. `metadata/TestERC20.input.json`（または Standard JSON 入力ファイル）をアップロードし、**Verify & Publish** をクリックします。
 
 検証が完了すると、[explorer.qu.ai](https://explorer.qu.ai/) のコントラクトページに検証済みバッジ、完全なソースコード、ABI、およびインタラクティブな **Read Contract**・**Write Contract** タブが表示されます。
 

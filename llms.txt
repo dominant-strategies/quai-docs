@@ -20,7 +20,7 @@ Orchard Testnet RPC: `https://orchard.rpc.quai.network/cyprus1` · GraphQL: `htt
 
 ## Smart Contracts
 
-- [Solidity Support](https://docs.qu.ai/build/smart-contracts/solidity): Solidity versions supported on Quai (up to 0.8.20), constraints, and EVM differences.
+- [Solidity Support](https://docs.qu.ai/build/smart-contracts/solidity): Supported EVM version (`cancun` without the blob opcodes), the `evmVersion` compiler setting, and local network limits.
 - [Deployment](https://docs.qu.ai/build/smart-contracts/deployment): Deployment model, requirements, and an overview of cross-chain smart contract patterns.
 - [Opcode Additions](https://docs.qu.ai/build/smart-contracts/opcode-additions): Quai-specific opcodes added to the EVM.
 
@@ -64,7 +64,7 @@ Orchard Testnet RPC: `https://orchard.rpc.quai.network/cyprus1` · GraphQL: `htt
 
 ## Guides — Development
 
-- [Deploy with Solidity](https://docs.qu.ai/guides/development/solidity): Full walkthrough of deploying an ERC20 contract using Hardhat, `@quai/hardhat-deploy-metadata` (pushes metadata to IPFS), targeting Orchard testnet by default.
+- [Deploy with Solidity](https://docs.qu.ai/guides/development/solidity): Test an ERC20 contract, create a Cyprus-1 key, and deploy to the Orchard testnet with `hardhat-example`.
 - [Build an NFT dApp](https://docs.qu.ai/guides/development/nftdapp): End-to-end NFT dApp using Next.js, Chakra UI, OpenZeppelin ERC721, and Pelagus wallet.
 - [Verify a Smart Contract](https://docs.qu.ai/guides/development/verifycontract): Verify a deployed contract on Quai Explorer (`explorer.qu.ai`) via Standard JSON input, flattened source, or Sourcify.
 

@@ -34,6 +34,8 @@ Quai 主网是 Quai 网络的生产环境，面向所有用户提供 QUAI 与 Qi
 
 <Info>截至目前，Cyprus-1 是 Quai 网络中唯一活跃的分区。</Info>
 
+<Note>如果您在 Quais SDK 中使用 `usePathing: true`，请使用不带 `/cyprus1` 的 `https://rpc.quai.network` 或 `https://orchard.rpc.quai.network`。SDK 会自动添加区域路径。如果 URL 中已包含该路径，请求将无法完成。</Note>
+
 | 分区名称 | 分区索引 | RPC 端点（https） | RPC 端点（wss） | GraphQL 端点 |
 | --------- | ---------- | -------------------------------- | ------------------------------ | --------------------------- |
 | cyprus    | [0 0]      | https://rpc.quai.network/cyprus1 | wss://rpc.quai.network/cyprus1 | https://graph.quai.network  |

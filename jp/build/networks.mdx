@@ -34,6 +34,8 @@ Quai メインネットは Quai ネットワークの本番環境です。誰で
 
 <Info>現時点で Quai ネットワークにおいて稼働しているゾーンは Cyprus-1 のみです。</Info>
 
+<Note>Quais SDK で `usePathing: true` を使用する場合は、`/cyprus1` を付けずに `https://rpc.quai.network` または `https://orchard.rpc.quai.network` を使用してください。ゾーンのパスは SDK が自動的に追加します。URL にすでにパスが含まれている場合、リクエストは完了しません。</Note>
+
 | ゾーン名 | ゾーンインデックス | RPC エンドポイント (https) | RPC エンドポイント (wss) | GraphQL エンドポイント |
 | --------- | ---------- | -------------------------------- | ------------------------------ | --------------------------- |
 | cyprus    | [0 0]      | https://rpc.quai.network/cyprus1 | wss://rpc.quai.network/cyprus1 | https://graph.quai.network  |
